@@ -14,6 +14,7 @@ from components.choropleth_map import render_choropleth_tab
 from components.demographic_shift import render_demographic_shift_tab
 from components.executive_summary import render_executive_summary
 from components.gdp_fiscal_transfer import render_gdp_fiscal_tab
+from components.legislator_expenses import render_legislator_expenses_tab
 from components.ui_chrome import render_enterprise_chrome
 from delimitation.metrics import compute_regional_summary, loosemore_hanby_index
 from delimitation.transforms import apply_delimitation_models
@@ -102,8 +103,8 @@ c4.metric(
 
 st.divider()
 
-# --- 7 ANALYTICAL TABS ---
-tab1, tab2, tab3, tab4, tab5, tab6, tab7 = st.tabs(
+# --- 8 ANALYTICAL TABS ---
+tab1, tab2, tab3, tab4, tab5, tab6, tab7, tab8 = st.tabs(
     [
         "🧭 South vs. North Ratio",
         "👩 Women's Reservation Breakdown",
@@ -111,6 +112,7 @@ tab1, tab2, tab3, tab4, tab5, tab6, tab7 = st.tabs(
         "🗺️ India Geospatial Map",
         "📊 2011 vs. 2026 Shift",
         "💰 GDP & Fiscal Transfers",
+        "💵 MP & MLA Income & Cost",
         "📋 Master Dataset & Export",
     ]
 )
@@ -197,6 +199,9 @@ with tab6:
     render_gdp_fiscal_tab(df_full, df_filtered)
 
 with tab7:
+    render_legislator_expenses_tab(df_full, df_filtered)
+
+with tab8:
     st.subheader("Complete State & UT Analytical Table")
     st.dataframe(df_filtered, use_container_width=True, hide_index=True)
     csv_bytes = df_filtered.to_csv(index=False).encode("utf-8")
