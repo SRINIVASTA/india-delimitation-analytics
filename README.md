@@ -1,13 +1,14 @@
 # 🏛️ India Delimitation & Women's Reservation Analytics
 
-
-An enterprise data science repository and interactive **Streamlit** web application modeling India's **2026 Delimitation Bills** (Constitution 132nd Amendment & Delimitation Second Bill, 2026) and the **33% Women's Reservation Act** (106th Constitutional Amendment) across the statutory **2011 Census** baseline (`1,210,854,977`) and **2026 Projected Population** (`~1.43B`).
+An enterprise data science repository and interactive **8-tab Streamlit** web application modeling India's **2026 Delimitation Bills** (Constitution 132nd Amendment & Delimitation Second Bill, 2026), the **33% Women's Reservation Act** (106th Constitutional Amendment), **16th Finance Commission (2026–31) Centre–State Fiscal Transfers**, and **Legislator Compensation & Exchequer Costs** across the statutory **2011 Census** (`1,210,854,977`) and **2026 Projected Population** (`~1.43B`).
 
 ## About
 
-**India Delimitation & Women's Reservation Analytics** provides a modular, reproducible data engineering and policy simulation pipeline to evaluate how parliamentary expansion, North–South seat parity, and horizontal gender reservations reshape India's democratic representation.
+**India Delimitation & Women's Reservation Analytics** provides a modular, reproducible data engineering and policy simulation pipeline to evaluate how parliamentary expansion, North–South seat parity, horizontal gender reservations, and fiscal devolution interact across India's 28 States and 8 Union Territories.
 
-Built and maintained by [@SRINIVASTA](https://github.com/SRINIVASTA), this repository hosts a 6-tab Streamlit web dashboard, a YAML-driven legislative transformation engine, a Loosemore–Hanby disproportionality calculator, and automated GitHub Actions CI/CD validation.
+Built and maintained by [@SRINIVASTA](https://github.com) (**Tanakala AI Solutions**), this repository hosts an 8-tab Streamlit web gateway, a YAML-driven legislative transformation engine, a Loosemore–Hanby disproportionality calculator, and automated GitHub Actions CI/CD validation.
+
+assets/desktop.png
 
 ## Modules in this repo
 
@@ -17,17 +18,21 @@ Built and maintained by [@SRINIVASTA](https://github.com/SRINIVASTA), this repos
 | `src/delimitation/transforms.py` | Core legislative engine computing 1.5x proportional expansion, vertical SC/ST quotas, horizontal 33% Women's Reservation, and uncapped population counterfactuals. |
 | `src/delimitation/metrics.py` | Political science metrics module calculating the **Loosemore–Hanby Disproportionality Index** and macro-regional North–South seat ratios. |
 | `src/delimitation/cli.py` | Production CLI batch pipeline exporting validated analytical tables into `.csv` and `.parquet` formats. |
-| `app/streamlit_app.py` | Interactive 6-tab Streamlit web gateway featuring a live policy simulator sidebar and KPI scorecards. |
+| `app/streamlit_app.py` | Interactive 8-tab Streamlit web gateway featuring a live policy simulator sidebar, KPI scorecards, and an on-screen Data Governance Disclaimer. |
 | `app/components/choropleth_map.py` | Self-contained geospatial visualization module mapping all 36 Indian States and Union Territories with zero external network dependencies. |
-| `app/components/demographic_shift.py` | Comparative demographic engine measuring 15-year population drift (`2011 → 2026`) and federal protection buffers. |
-| `app/components/executive_summary.py` | Dynamic methodology and findings expander updating live with sidebar simulation parameters. |
+| `app/components/demographic_shift.py` | Comparative demographic engine measuring 15-year population drift (`2011 → 2026`) and federal seat protection buffers. |
+| `app/components/gdp_fiscal_transfer.py` | Economic & fiscal federalism module comparing State GSDP, growth, per-citizen tax paid, and **16th Finance Commission (2026–31)** tax devolution. |
+| `app/components/legislator_expenses.py` | Compensation & exchequer cost analyzer comparing uniform MP pay (`₹2.86L/mo`), state-wise MLA pay, and optional housing/travel/PSO security perks. |
+| `app/components/executive_summary.py` | Dynamic methodology, cross-tab South vs. North synthesis, and 5-point data audit expander updating live with sidebar parameters. |
+| `app/components/ui_chrome.py` | Enterprise UI chrome suppression, responsive metric card typography, and fixed **Tanakala AI Solutions** attribution footer. |
+| `tests/test_transforms.py` | Comprehensive Pytest suite validating legislative math, 36-state schema integrity, 16th FC devolution totals, map coordinates, and MLA salary mappings. |
 
 ### Architecture & Workflow
 
 ```mermaid
 flowchart TD
     subgraph Ingestion_Validation_Layer["Data Ingestion & Governance Layer"]
-        A["data/raw/census_2011_seed.csv<br>36 States & UTs (2011 + 2026 Pop)"] e1@-->|"Load Seed CSV"| B["schema.py<br>Checksum & Schema Guard"]
+        A["data/raw/census_2011_seed.csv<br>36 States/UTs: 2011/2026 Pop, GSDP & 16th FC"] e1@-->|"Load Seed CSV"| B["schema.py<br>Checksum & Schema Guard"]
         C["config/settings.yaml<br>Legislative Constants (1.5x, 33%)"] e2@-->|"Inject Policy Params"| D["transforms.py<br>Legislative Transformation Engine"]
         B e3@-->|"Validated DataFrame"| D
     end
@@ -37,12 +42,14 @@ flowchart TD
         D e5@-->|"Batch Export"| F["cli.py<br>CSV & Parquet Generator"]
     end
 
-    subgraph Streamlit_Presentation_Layer["Interactive Web UI Layer (6 Tabs)"]
-        E e6@-->|"Real-Time Simulation"| G["app/streamlit_app.py<br>Policy Simulator & KPI Cards"]
-        G e7@-->|"Tab 1–3 & Tab 6"| H["Regional Ratios, Women Quota & Load"]
+    subgraph Streamlit_Presentation_Layer["Interactive Web UI Layer (8 Tabs)"]
+        E e6@-->|"Real-Time Simulation"| G["app/streamlit_app.py<br>Policy Simulator, KPI Cards & Disclaimer"]
+        G e7@-->|"Tabs 1–3 & Tab 8"| H["North-South Ratios, Women Quota & Load"]
         G e8@-->|"Tab 4"| I["choropleth_map.py<br>India Geospatial Map"]
         G e9@-->|"Tab 5"| J["demographic_shift.py<br>2011 vs. 2026 Shift Analysis"]
-        G e10@-->|"Footer Expander"| K["executive_summary.py<br>Dynamic Findings & Methodology"]
+        G e10@-->|"Tab 6"| K["gdp_fiscal_transfer.py<br>GSDP & 16th FC Transfers"]
+        G e11@-->|"Tab 7"| L["legislator_expenses.py<br>MP/MLA Income & Exchequer Cost"]
+        G e12@-->|"Footer & Chrome"| M["executive_summary.py + ui_chrome.py"]
     end
 
     e1@{ animate: true }
@@ -55,14 +62,15 @@ flowchart TD
     e8@{ animate: true }
     e9@{ animate: true }
     e10@{ animate: true }
+    e11@{ animate: true }
+    e12@{ animate: true }
 ```
+### Key Analytical Findings & Capabilities
 
-### Key Capabilities
-
-* **Interactive Legislative Policy Simulator:** Adjust seat expansion multipliers (`1.00x → 2.00x`), Women's Reservation percentages (`0% → 50%`), and regional filters in real time.
-* **North vs. South Federal Ratio Tracking:** Compares South India's five states (`23.67%` seat share under the 2026 Bill vs. `19.44%` under a pure 2026 population model) against the Rest of India (`3.23 : 1` vs. `4.14 : 1`).
-* **Horizontal 33% Women's Quota Modeling:** Computes one-third seat reservations horizontally across **General**, **Scheduled Caste (SC)**, and **Scheduled Tribe (ST)** categories for both Lok Sabha MPs and State MLAs.
-* **2011 vs. 2026 Demographic Shift Analysis:** Quantifies how 15 years of uneven population growth widens malapportionment (`Loosemore–Hanby Index: 0.064 → 0.085`) while preserving federal seat buffers.
+* **North vs. South Federal Seat Parity:** Under the 2026 Bill's ~1.5x proportional expansion (`543 → 824` state-rounded MPs; `4,123 → 6,188` MLAs), South India's 5 states retain **23.67% (`195` seats)** vs. **19.44% (`160` seats)** under an uncapped 2026 population redistribution—preserving a **35-seat federal buffer** (`3.23 : 1` Rest-of-India to South ratio).
+* **Horizontal 33% Women's Reservation:** Models the **106th Constitutional Amendment** horizontally across **General**, **SC**, and **ST** categories—allocating **280 Women MPs** and **2,063 Women MLAs** while keeping open seats nearly unchanged (`~544` vs. `543` today).
+* **GDP & 16th Finance Commission Fiscal Transfers:** South India generates **31.0% of GSDP** (`₹117.0L Cr` | `₹4,20,194`/citizen—**1.86x** the non-South average) and **29.6% of Central taxes** (`₹39,577`/citizen—**1.71x** the non-South average of `₹23,093`), while receiving **17.0% of the 16th FC devolved tax pool** (`₹9,302`/citizen vs. `₹10,979`/citizen for others), resulting in a net per-citizen outflow **2.50x higher** (`-₹30,275` vs. `-₹12,114`).
+* **MP & MLA Income & Exchequer Scaling:** Tracks uniform Lok Sabha MP pay (`₹2.86L/mo`) against state-wise MLA pay (`₹0.90L–₹2.80L/mo`), quantifying the **~₹442 Cr/yr** direct cash payroll expansion (and **~₹774 Cr/yr** with housing, travel & baseline PSO security perks) plus **₹1,405 Cr/yr** in MPLADS funds.
 
 ## Repository Structure
 
@@ -76,16 +84,19 @@ india-delimitation-analytics/
 ├── app/
 │   ├── components/
 │   │   ├── __init__.py
-│   │   ├── choropleth_map.py              # Interactive India geospatial bubble map
-│   │   ├── demographic_shift.py           # 2011 vs. 2026 population shift tab
-│   │   └── executive_summary.py           # Dynamic methodology & findings expander
+│   │   ├── choropleth_map.py              # Tab 4: Interactive India geospatial bubble map
+│   │   ├── demographic_shift.py           # Tab 5: 2011 vs. 2026 population shift analysis
+│   │   ├── gdp_fiscal_transfer.py         # Tab 6: State GSDP & 16th FC fiscal transfers
+│   │   ├── legislator_expenses.py         # Tab 7: MP/MLA income & exchequer cost toggle
+│   │   ├── executive_summary.py           # Dynamic methodology, synthesis & 5-point audit
+│   │   └── ui_chrome.py                   # Chrome suppression, metric CSS & Tanakala AI footer
 │   ├── __init__.py
-│   └── streamlit_app.py                   # Main 6-tab Streamlit web dashboard
+│   └── streamlit_app.py                   # Main 8-tab Streamlit web dashboard & disclaimer
 ├── config/
 │   └── settings.yaml                      # Decoupled legislative constants & regional blocs
 ├── data/
 │   ├── raw/
-│   │   └── census_2011_seed.csv           # Audited 36-row State/UT demographic dataset
+│   │   └── census_2011_seed.csv           # Audited 36-row State/UT demographic & fiscal dataset
 │   └── processed/                         # Generated CSV & Parquet outputs
 ├── src/
 │   └── delimitation/
@@ -95,7 +106,7 @@ india-delimitation-analytics/
 │       ├── metrics.py                     # Disproportionality & regional summary metrics
 │       └── cli.py                         # Command-line batch pipeline
 ├── tests/
-│   └── test_transforms.py                 # Automated Pytest unit & data test suite
+│   └── test_transforms.py                 # Automated Pytest unit, schema, map & fiscal tests
 ├── pyproject.toml                         # Modern Python packaging configuration
 ├── requirements.txt                       # Streamlit Cloud & production dependencies
 └── README.md                              # Project documentation & architecture
@@ -103,73 +114,37 @@ india-delimitation-analytics/
 
 ## Installation & Local Setup
 
-You can clone and run **India Delimitation & Women's Reservation Analytics** locally across Windows, macOS, and Linux:
-
-### 1. Clone the repository
-
 ```bash
+# 1. Clone the repository
 git clone https://github.com
 cd india-delimitation-analytics
-```
 
-### 2. Set up Python environment
-
-```bash
-# Create virtual environment
+# 2. Create and activate virtual environment
 python -m venv venv
+source venv/bin/activate  # On Windows: venv\Scripts\activate
 
-# Activate on Windows
-venv\Scripts\activate
-
-# Activate on macOS / Linux
-source venv/bin/activate
-
-# Install package and dependencies
+# 3. Install package and dependencies
 pip install -e ".[dev]" -r requirements.txt
-```
 
-### 3. Run automated tests & batch pipeline
-
-```bash
-# Run unit tests and schema checks
+# 4. Run automated tests and CLI batch pipeline
 pytest -v
-
-# Generate processed CSV and Parquet outputs
 python -m delimitation.cli
-```
 
-### 4. Launch the Streamlit Web App
-
-```bash
+# 5. Launch the 8-tab Streamlit Web App
 streamlit run app/streamlit_app.py
 ```
 
-Open your browser and navigate to `http://localhost:8501`.
+## Data Governance & Analytical Disclaimer
 
-## 🌐 Cloud Deployment (Streamlit Community Cloud)
-
-1. Push this repository to GitHub (`main` branch).
-2. Navigate to [share.streamlit.io](https://streamlit.io) and connect your GitHub account.
-3. Select `SRINIVASTA/india-delimitation-analytics`, set the main file path to `app/streamlit_app.py`, and click **Deploy**.
-
-## License
-
-This repository is licensed under the MIT License — Copyright (c) 2026 [SRINIVASTA](https://github.com/SRINIVASTA).
-
-## Disclaimer
-
-This project is developed for public policy research, data science modeling, and educational visualization. Statutory baselines rely on the **2011 Census of India** (`1,210,854,977`) and official cohort projections from the Technical Group on Population Projections.
-
-## ⭐ Support & Contribution
-
-If you clone, test, or build upon this repository, please consider giving it a **Star (⭐)** on GitHub—it helps others discover the project and supports continued open-source analytics.
-
-* **Found a bug or have an idea?** Open an [Issue](https://github.com).
-* **Want to extend the model?** Feel free to **Fork** this repository and submit a Pull Request.
+* **Statutory vs. Modeled Figures:** State-wise **2011 Census populations (`1,210,854,977`)**, current parliamentary/assembly seats (`543` MPs / `4,123` MLAs), and Lok Sabha MP direct cash compensation (`₹2.86 lakh/month`) reflect official statutory records.
+* **Demographic & Macroeconomic Projections:** **2026 population figures** represent cohort-component projections (pending the 2027 Census of India). **State GSDP**, **nominal growth rates**, and **Central tax contribution shares** are analytical estimates synthesized from MoSPI, Union Budget, and CBDT/GST collections—note that corporate headquarters effects (e.g., Mumbai in Maharashtra and NCR in Delhi) attribute pan-India corporate tax remittances to host states.
+* **Fiscal Transfer Scope:** **16th Finance Commission (2026–31)** figures model the **41% horizontal tax devolution pool (`₹15.26 Lakh Crore`)** and exclude non-devolution central grants, Centrally Sponsored Schemes (CSS), and direct central capital expenditure in states.
+* **Legislator Perks & Security:** In-kind housing, travel, medical, and baseline PSO security costs (`+₹30L/yr` per MP; `+₹12L/yr` per MLA) represent standardized administrative estimates; specialized threat-based VIP security (`Y+/Z/Z+`) is excluded from baseline averages.
+* **License & Intended Use:** Licensed under the MIT License — Copyright (c) 2026 [SRINIVASTA](https://github.com). Built strictly for **data science demonstration, academic research, and public policy simulation** by **Tanakala AI Solutions**. Not an official government publication.
 
 ---
 
-* **Lead Architect & Developer:** [Srinivasta](https://github.com)
+* **Lead Architect & Developer:** [T A Srinivas (Srinivasta)](https://github.com) • **Tanakala AI Solutions**
 
 <div align="center">
 
