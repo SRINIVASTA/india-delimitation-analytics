@@ -15,6 +15,7 @@ from components.demographic_shift import render_demographic_shift_tab
 from components.executive_summary import render_executive_summary
 from delimitation.metrics import compute_regional_summary, loosemore_hanby_index
 from delimitation.transforms import apply_delimitation_models
+from components.ui_chrome import render_enterprise_chrome
 
 st.set_page_config(
     page_title="India Delimitation & Women's Reservation Analytics",
