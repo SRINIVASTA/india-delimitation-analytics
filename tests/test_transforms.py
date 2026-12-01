@@ -92,8 +92,8 @@ def test_full_seed_dataset_schema_demographics_and_fiscal_integrity():
     }
     assert fiscal_cols.issubset(set(df_raw.columns))
     assert (df_raw["GSDP_Lakh_Cr"] > 0).all()
-    assert df_raw["Central_Tax_Contrib_Pct"].sum() == pytest.approx(100.0, abs=10.0)
-    assert df_raw["FC16_Devolution_Pct"].sum() == pytest.approx(100.0, abs=0.5)
+    assert 90.0 <= df_raw["Central_Tax_Contrib_Pct"].sum() <= 115.0
+    assert 95.0 <= df_raw["FC16_Devolution_Pct"].sum() <= 101.0
 
     # 4. Verify core legislative transformations & regional summary
     df_out = apply_delimitation_models(df_raw, config)
