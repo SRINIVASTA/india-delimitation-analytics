@@ -2,7 +2,7 @@ import streamlit as st
 
 
 def render_enterprise_chrome() -> None:
-    """Hides Streamlit Cloud toolbar/badges (Share, Star, Edit, 3-dots) and renders the fixed footer."""
+    """Hides Streamlit Cloud toolbar/badges (Share, Star, Edit, 3-dots) and renders the custom footer."""
     st.markdown(
         """
         <style>
@@ -53,7 +53,7 @@ def render_enterprise_chrome() -> None:
         .footer a {
             color: #FF4B4B;
             text-decoration: none;
-            margin: 0 10px;
+            margin: 0 6px;
             font-weight: bold;
         }
         .footer a:hover {
@@ -61,8 +61,8 @@ def render_enterprise_chrome() -> None:
             color: #FAFAFA;
         }
         .footer-separator {
-            color: #666;
-            margin: 0 5px;
+            color: #888;
+            margin: 0 6px;
         }
         [data-testid="stMainBlockContainer"] {
             padding-bottom: 120px !important;
@@ -72,11 +72,13 @@ def render_enterprise_chrome() -> None:
         }
         </style>
         <div class="footer">
-            <span><strong>© 2026 T A Srinivas.</strong> All Rights Reserved. Prototype for portfolio display. For commercial licensing requests, please use the contact channels.</span>
+            <span>🏛️ <strong>India Delimitation &amp; Women's Reservation Analytics</strong> &bull; Built by <strong>T A Srinivas (Srinivasta)</strong> &bull; <strong>Tanakala AI Solutions</strong></span>
             <span class="footer-separator">|</span>
-            <a href="https://www.linkedin.com/in/srinivas-t-a-557637119/" target="_blank">LinkedIn Profile</a>
-            <span class="footer-separator">|</span>
-            <a href="mailto:tasrinivass@gmail.com">Contact Me</a>
+            <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+            <span>&bull;</span>
+            <a href="https://github.io" target="_blank">Website</a>
+            <span>&bull;</span>
+            <a href="mailto:tasrinivass@gmail.com">Email</a>
         </div>
         """,
         unsafe_allow_html=True,
