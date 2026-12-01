@@ -2,7 +2,7 @@ import streamlit as st
 
 
 def render_enterprise_chrome() -> None:
-    """Hides Streamlit Cloud toolbar/badges (Share, Star, Edit, 3-dots) and renders the custom footer."""
+    """Hides Streamlit Cloud toolbar/badges, fixes metric font wrapping, and renders the footer."""
     st.markdown(
         """
         <style>
@@ -34,6 +34,18 @@ def render_enterprise_chrome() -> None:
         [class^="viewerBadge_container"],
         [data-testid="manage-app-button"] {
             display: none !important;
+        }
+
+        /* Prevent st.metric values & deltas from clipping on narrow/medium screens */
+        [data-testid="stMetricValue"] {
+            font-size: 1.50rem !important;
+            white-space: normal !important;
+            word-break: break-word !important;
+            line-height: 1.25 !important;
+        }
+        [data-testid="stMetricDelta"] {
+            white-space: normal !important;
+            font-size: 0.85rem !important;
         }
 
         /* Enterprise Fixed Bottom Footer */
@@ -74,9 +86,9 @@ def render_enterprise_chrome() -> None:
         <div class="footer">
             <span>🏛️ <strong>India Delimitation &amp; Women's Reservation Analytics</strong> &bull; Built by <strong>T A Srinivas (Srinivasta)</strong> &bull; <strong>Tanakala AI Solutions</strong></span>
             <span class="footer-separator">|</span>
-            <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             <span>&bull;</span>
-            <a href="https://github.io" target="_blank">Website</a>
+            <a href="https://srinivasta.github.io" target="_blank" rel="noopener noreferrer">Website</a>
             <span>&bull;</span>
             <a href="mailto:tasrinivass@gmail.com">Email</a>
         </div>
