@@ -1,0 +1,18 @@
+project:
+  name: "india-delimitation-analytics"
+  census_baseline_year: 2011
+  expected_total_population: 1210854977
+  expected_current_ls_seats: 543
+  expected_current_mla_seats: 4123
+
+legislation:
+  proportional_multiplier: 1.5
+  womens_quota_fraction: 0.3333333333
+
+regions:
+  south_india:
+    - "Tamil Nadu"
+    - "Karnataka"
+    - "Andhra Pradesh"
+    - "Telangana"
+    - "Kerala"
