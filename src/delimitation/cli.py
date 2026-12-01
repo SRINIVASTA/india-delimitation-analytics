@@ -4,20 +4,34 @@ from pathlib import Path
 import pandas as pd
 import yaml
 
+from delimitation.metrics import compute_regional_summary, loosemore_hanby_index
 from delimitation.schema import validate_raw_dataset
 from delimitation.transforms import apply_delimitation_models
-from delimitation.metrics import compute_regional_summary, loosemore_hanby_index
 
-logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
+logging.basicConfig(
+    level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s"
+)
+
 
 def main():
-    parser = argparse.ArgumentParser(description="Run India Delimitation Data Science Pipeline")
-    parser.add_argument("--config", type=str, default="config/settings.yaml", help="Path to YAML config")
-    parser.add_argument("--input", type=str, default="data/raw/census_2011_seed.csv", help="Path to seed CSV")
-    parser.add_argument("--output", type=str, default="data/processed/", help="Output directory")
+    parser = argparse.ArgumentParser(
+        description="Run India Delimitation Data Science Pipeline"
+    )
+    parser.add_argument(
+        "--config", type=str, default="config/settings.yaml", help="Path to YAML config"
+    )
+    parser.add_argument(
+        "--input",
+        type=str,
+        default="data/raw/census_2011_seed.csv",
+        help="Path to seed CSV",
+    )
+    parser.add_argument(
+        "--output", type=str, default="data/processed/", help="Output directory"
+    )
     args = parser.parse_args()
 
-    with open(args.config, "r") as f:
+    with open(args.config, "r", encoding="utf-8") as f:
         config = yaml.safe_load(f)
 
     logging.info("Loading and validating raw 2011 Census dataset...")
@@ -39,8 +53,11 @@ def main():
     regional_df.to_csv(out_dir / "regional_north_south_summary.csv")
 
     lh_score = loosemore_hanby_index(df_processed, "Prop_2026_LS_MP")
-    logging.info(f"Pipeline complete. Loosemore-Hanby Disproportionality Index: {lh_score:.4f}")
+    logging.info(
+        f"Pipeline complete. Loosemore-Hanby Disproportionality Index: {lh_score:.4f}"
+    )
     logging.info(f"Outputs saved to {out_dir.resolve()}")
+
 
 if __name__ == "__main__":
     main()
