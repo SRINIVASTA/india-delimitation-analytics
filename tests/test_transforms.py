@@ -1,5 +1,12 @@
+from pathlib import Path
 import pandas as pd
+import yaml
+
+from delimitation.metrics import compute_regional_summary, loosemore_hanby_index
+from delimitation.schema import validate_raw_dataset
 from delimitation.transforms import apply_delimitation_models
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
 
 SAMPLE_CONFIG = {
     "legislation": {"proportional_multiplier": 1.5, "womens_quota_fraction": 1 / 3},
@@ -15,6 +22,7 @@ def test_horizontal_womens_quota_conservation():
                 "Type": "State",
                 "Region": "South",
                 "Pop_2011": 72147030,
+                "Pop_2026_Proj": 79020000,
                 "SC_Pct": 20.0,
                 "ST_Pct": 1.1,
                 "Curr_LS_MP": 39,
@@ -25,6 +33,7 @@ def test_horizontal_womens_quota_conservation():
                 "Type": "State",
                 "Region": "South",
                 "Pop_2011": 49577103,
+                "Pop_2026_Proj": 53740000,
                 "SC_Pct": 17.1,
                 "ST_Pct": 5.5,
                 "Curr_LS_MP": 25,
@@ -42,3 +51,32 @@ def test_horizontal_womens_quota_conservation():
         res["Prop_LS_SC_Seats"] + res["Prop_LS_ST_Seats"] + res["Prop_LS_Gen_Seats"]
         == res["Prop_2026_LS_MP"]
     ).all()
+
+
+def test_seed_dataset_schema_and_2026_projections():
+    with open(REPO_ROOT / "config" / "settings.yaml", "r", encoding="utf-8") as f:
+        config = yaml.safe_load(f)
+
+    df_raw = pd.read_csv(REPO_ROOT / "data" / "raw" / "census_2011_seed.csv")
+
+    # 1. Verify statutory 2011 baseline integrity
+    validate_raw_dataset(
+        df_raw,
+        expected_pop=config["project"]["expected_total_population"],
+        expected_ls=config["project"]["expected_current_ls_seats"],
+    )
+
+    # 2. Verify 2026 projected population column exists and is strictly greater than 2011
+    assert "Pop_2026_Proj" in df_raw.columns
+    assert (df_raw["Pop_2026_Proj"] > df_raw["Pop_2011"]).all()
+
+    # 3. Verify end-to-end transformation and regional summary
+    df_out = apply_delimitation_models(df_raw, config)
+    assert df_out["Prop_2026_LS_MP"].sum() == 824
+    assert df_out["Women_LS_Total"].sum() == 280
+
+    reg_summary = compute_regional_summary(df_out)
+    assert set(reg_summary.index) == {"South India", "Rest of India"}
+
+    lh_score = loosemore_hanby_index(df_out, "Prop_2026_LS_MP")
+    assert 0.0 < lh_score < 1.0
