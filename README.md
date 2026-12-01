@@ -146,7 +146,6 @@ streamlit run app/streamlit_app.py
 
 * **Lead Architect & Developer:** [T A Srinivas (Srinivasta)](https://github.com) • **Tanakala AI Solutions**
 
-<div align="center">
 
 ### 🌐 Let’s Connect
 
@@ -155,6 +154,8 @@ streamlit run app/streamlit_app.py
 [![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:tasrinivass@gmail.com)
 [![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/srinivasta)
 [![Website](https://img.shields.io/badge/Website-000000?style=for-the-badge&logo=website&logoColor=white)](https://srinivasta.github.io)
+
+<div align="center">
 
 <br>
 
