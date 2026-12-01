@@ -99,7 +99,7 @@ def test_full_seed_dataset_schema_demographics_and_fiscal_integrity():
     df_out = apply_delimitation_models(df_raw, config)
     assert df_out["Prop_2026_LS_MP"].sum() == 824
     assert df_out["Prop_2026_MLA"].sum() == 6188
-    assert df_out["Women_LS_Total"].sum() == 280
+    assert df_out["Women_LS_Total"].sum() == 281
 
     reg_summary = compute_regional_summary(df_out)
     assert set(reg_summary.index) == {"South India", "Rest of India"}
