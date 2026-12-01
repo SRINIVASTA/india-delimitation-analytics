@@ -13,9 +13,10 @@ if str(APP_DIR) not in sys.path:
 from components.choropleth_map import render_choropleth_tab
 from components.demographic_shift import render_demographic_shift_tab
 from components.executive_summary import render_executive_summary
+from components.gdp_fiscal_transfer import render_gdp_fiscal_tab
+from components.ui_chrome import render_enterprise_chrome
 from delimitation.metrics import compute_regional_summary, loosemore_hanby_index
 from delimitation.transforms import apply_delimitation_models
-from components.ui_chrome import render_enterprise_chrome
 
 st.set_page_config(
     page_title="India Delimitation & Women's Reservation Analytics",
@@ -101,14 +102,15 @@ c4.metric(
 
 st.divider()
 
-# --- 6 ANALYTICAL TABS ---
-tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs(
+# --- 7 ANALYTICAL TABS ---
+tab1, tab2, tab3, tab4, tab5, tab6, tab7 = st.tabs(
     [
         "🧭 South vs. North Ratio",
         "👩 Women's Reservation Breakdown",
         "⚖️ Citizens per MP & MLA",
         "🗺️ India Geospatial Map",
         "📊 2011 vs. 2026 Shift",
+        "💰 GDP & Fiscal Transfers",
         "📋 Master Dataset & Export",
     ]
 )
@@ -186,14 +188,15 @@ with tab3:
     st.plotly_chart(fig_pop, use_container_width=True)
 
 with tab4:
-    # Linked Component 1: Interactive India Geospatial Map
     render_choropleth_tab(df_filtered)
 
 with tab5:
-    # Linked Component 2: 2011 Census vs. 2026 Projected Population Comparison
     render_demographic_shift_tab(df_full, df_filtered)
 
 with tab6:
+    render_gdp_fiscal_tab(df_full, df_filtered)
+
+with tab7:
     st.subheader("Complete State & UT Analytical Table")
     st.dataframe(df_filtered, use_container_width=True, hide_index=True)
     csv_bytes = df_filtered.to_csv(index=False).encode("utf-8")
@@ -206,10 +209,6 @@ with tab6:
 
 st.divider()
 
-# Linked Component 3: Dynamic Executive Summary & Methodology Expander
 render_executive_summary(df_full, womens_pct, lh_bill, lh_pure)
-# =============================================================================
-# --- ABSOLUTE LAST LINE OF STREAMLIT_APP.PY ---
-# =============================================================================
-render_enterprise_chrome()
 
+render_enterprise_chrome()
