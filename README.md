@@ -8,7 +8,9 @@ An enterprise data science repository and interactive **8-tab Streamlit** web ap
 
 Built and maintained by [@SRINIVASTA](https://github.com) (**Tanakala AI Solutions**), this repository hosts an 8-tab Streamlit web gateway, a YAML-driven legislative transformation engine, a Loosemore–Hanby disproportionality calculator, and automated GitHub Actions CI/CD validation.
 
-<img src="assets/desktop.png"
+<p align="center">
+  <img src="assets/desktop.png" alt="India Delimitation & Women's Reservation Analytics Dashboard" width="100%">
+</p>
 
 ## Modules in this repo
 
