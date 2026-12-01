@@ -5,18 +5,23 @@ import plotly.express as px
 import requests
 import streamlit as st
 
-INDIA_GEOJSON_URL = (
-    "https://githubusercontent.com"
-    "raw/e388c4cae20aa53cb5090210a42ebb9b765c0a36/india_states.geojson"
+INDIA_GEOJSON_URL = "/".join(
+    [
+        "https://githubusercontent.com",
+        "jbrobst",
+        "56c13bbbf9d97d187fea01ca62ea5112",
+        "raw",
+        "e388c4cae20aa53cb5090210a42ebb9b765c0a36",
+        "india_states.geojson",
+    ]
 )
 
 
 @st.cache_data(ttl=86400)
 def load_india_geojson() -> dict:
     """Loads India GeoJSON locally from data/raw/ first, falling back to GitHub Gist."""
-    local_path = (
-        Path(__file__).resolve().parents[2] / "data" / "raw" / "india_states.geojson"
-    )
+    repo_root = Path(__file__).resolve().parent.parent.parent
+    local_path = repo_root / "data" / "raw" / "india_states.geojson"
     if local_path.exists():
         with open(local_path, "r", encoding="utf-8") as f:
             return json.load(f)
