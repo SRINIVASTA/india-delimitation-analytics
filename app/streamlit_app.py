@@ -142,15 +142,16 @@ with tab1:
     with col_b:
         st.dataframe(reg_df, use_container_width=True, hide_index=True)
         south_seats = int(
-            reg_df.loc[reg_df["Macro_Bloc"] == "South India", "Prop_2026_LS_MP"].iloc
+            reg_df.loc[reg_df["Macro_Bloc"] == "South India", "Prop_2026_LS_MP"].sum()
         )
         rest_seats = int(
-            reg_df.loc[reg_df["Macro_Bloc"] == "Rest of India", "Prop_2026_LS_MP"].iloc
+            reg_df.loc[reg_df["Macro_Bloc"] == "Rest of India", "Prop_2026_LS_MP"].sum()
         )
-        st.info(
-            f"**Rest-of-India to South Ratio:** **{rest_seats / south_seats:.2f} : 1** "
-            f"({rest_seats} vs. {south_seats} seats)"
-        )
+        if south_seats > 0:
+            st.info(
+                f"**Rest-of-India to South Ratio:** **{rest_seats / south_seats:.2f} : 1** "
+                f"({rest_seats} vs. {south_seats} seats)"
+            )
 
 with tab2:
     st.subheader(f"Horizontal {womens_pct}% Women's Quota Allocation (SC / ST / General)")
