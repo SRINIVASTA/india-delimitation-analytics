@@ -1,9 +1,17 @@
 from pathlib import Path
+import sys
 import pandas as pd
 import plotly.express as px
 import streamlit as st
 import yaml
 
+# Ensure app/ is on sys.path for clean component imports on Streamlit Cloud
+APP_DIR = Path(__file__).resolve().parent
+if str(APP_DIR) not in sys.path:
+    sys.path.insert(0, str(APP_DIR))
+
+from components.choropleth_map import render_choropleth_tab
+from components.executive_summary import render_executive_summary
 from delimitation.metrics import compute_regional_summary, loosemore_hanby_index
 from delimitation.transforms import apply_delimitation_models
 
@@ -16,7 +24,7 @@ st.set_page_config(
 
 @st.cache_data
 def load_base_data():
-    root = Path(__file__).resolve().parents[1]
+    root = APP_DIR.parent
     with open(root / "config" / "settings.yaml", "r", encoding="utf-8") as f:
         config = yaml.safe_load(f)
     df_raw = pd.read_csv(root / "data" / "raw" / "census_2011_seed.csv")
@@ -91,12 +99,13 @@ c4.metric(
 
 st.divider()
 
-# --- TABS ---
-tab1, tab2, tab3, tab4 = st.tabs(
+# --- 5 ANALYTICAL TABS ---
+tab1, tab2, tab3, tab4, tab5 = st.tabs(
     [
         "🧭 South vs. North Ratio",
         "👩 Women's Reservation Breakdown",
         "⚖️ Citizens per MP & MLA",
+        "🗺️ India Choropleth Map",
         "📋 Master Dataset & Export",
     ]
 )
@@ -133,10 +142,10 @@ with tab1:
     with col_b:
         st.dataframe(reg_df, use_container_width=True, hide_index=True)
         south_seats = int(
-            reg_df.loc[reg_df["Macro_Bloc"] == "South India", "Prop_2026_LS_MP"].iloc[0]
+            reg_df.loc[reg_df["Macro_Bloc"] == "South India", "Prop_2026_LS_MP"].iloc
         )
         rest_seats = int(
-            reg_df.loc[reg_df["Macro_Bloc"] == "Rest of India", "Prop_2026_LS_MP"].iloc[0]
+            reg_df.loc[reg_df["Macro_Bloc"] == "Rest of India", "Prop_2026_LS_MP"].iloc
         )
         st.info(
             f"**Rest-of-India to South Ratio:** **{rest_seats / south_seats:.2f} : 1** "
@@ -173,6 +182,10 @@ with tab3:
     st.plotly_chart(fig_pop, use_container_width=True)
 
 with tab4:
+    # Linked Component 1: Interactive India Choropleth Map
+    render_choropleth_tab(df_filtered)
+
+with tab5:
     st.subheader("Complete State & UT Analytical Table")
     st.dataframe(df_filtered, use_container_width=True, hide_index=True)
     csv_bytes = df_filtered.to_csv(index=False).encode("utf-8")
@@ -182,3 +195,8 @@ with tab4:
         file_name="india_delimitation_2026_simulated.csv",
         mime="text/csv",
     )
+
+st.divider()
+
+# Linked Component 2: Dynamic Executive Summary & Methodology Expander
+render_executive_summary(df_full, womens_pct, lh_bill, lh_pure)
