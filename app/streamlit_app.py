@@ -11,6 +11,7 @@ if str(APP_DIR) not in sys.path:
     sys.path.insert(0, str(APP_DIR))
 
 from components.choropleth_map import render_choropleth_tab
+from components.demographic_shift import render_demographic_shift_tab
 from components.executive_summary import render_executive_summary
 from delimitation.metrics import compute_regional_summary, loosemore_hanby_index
 from delimitation.transforms import apply_delimitation_models
@@ -99,13 +100,14 @@ c4.metric(
 
 st.divider()
 
-# --- 5 ANALYTICAL TABS ---
-tab1, tab2, tab3, tab4, tab5 = st.tabs(
+# --- 6 ANALYTICAL TABS ---
+tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs(
     [
         "🧭 South vs. North Ratio",
         "👩 Women's Reservation Breakdown",
         "⚖️ Citizens per MP & MLA",
-        "🗺️ India Choropleth Map",
+        "🗺️ India Geospatial Map",
+        "📊 2011 vs. 2026 Shift",
         "📋 Master Dataset & Export",
     ]
 )
@@ -183,10 +185,14 @@ with tab3:
     st.plotly_chart(fig_pop, use_container_width=True)
 
 with tab4:
-    # Linked Component 1: Interactive India Choropleth Map
+    # Linked Component 1: Interactive India Geospatial Map
     render_choropleth_tab(df_filtered)
 
 with tab5:
+    # Linked Component 2: 2011 Census vs. 2026 Projected Population Comparison
+    render_demographic_shift_tab(df_full, df_filtered)
+
+with tab6:
     st.subheader("Complete State & UT Analytical Table")
     st.dataframe(df_filtered, use_container_width=True, hide_index=True)
     csv_bytes = df_filtered.to_csv(index=False).encode("utf-8")
@@ -199,5 +205,5 @@ with tab5:
 
 st.divider()
 
-# Linked Component 2: Dynamic Executive Summary & Methodology Expander
+# Linked Component 3: Dynamic Executive Summary & Methodology Expander
 render_executive_summary(df_full, womens_pct, lh_bill, lh_pure)
