@@ -214,6 +214,13 @@ with tab8:
 
 st.divider()
 
+st.caption(
+    "⚠️ **Data Governance Disclaimer:** Statutory 2011 Census populations (1.21B), current MP/MLA seats (543 / 4,123), "
+    "and Lok Sabha MP cash pay (₹2.86L/mo) reflect official records. 2026 population figures, State GSDP, Central tax "
+    "contribution shares (subject to corporate HQ attribution), 16th FC devolution estimates, and in-kind security/housing "
+    "perks are analytical projections modeled for research and educational simulation."
+)
+
 render_executive_summary(df_full, womens_pct, lh_bill, lh_pure)
 
 render_enterprise_chrome()
