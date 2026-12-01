@@ -1,3 +1,5 @@
+import json
+from pathlib import Path
 import pandas as pd
 import plotly.express as px
 import requests
@@ -11,6 +13,14 @@ INDIA_GEOJSON_URL = (
 
 @st.cache_data(ttl=86400)
 def load_india_geojson() -> dict:
+    """Loads India GeoJSON locally from data/raw/ first, falling back to GitHub Gist."""
+    local_path = (
+        Path(__file__).resolve().parents[2] / "data" / "raw" / "india_states.geojson"
+    )
+    if local_path.exists():
+        with open(local_path, "r", encoding="utf-8") as f:
+            return json.load(f)
+
     resp = requests.get(INDIA_GEOJSON_URL, timeout=15)
     resp.raise_for_status()
     return resp.json()
@@ -75,7 +85,4 @@ def render_choropleth_tab(df_filtered: pd.DataFrame) -> None:
         st.plotly_chart(fig_map, use_container_width=True)
 
     except Exception as exc:
-        st.warning(
-            f"Unable to load remote India GeoJSON boundaries ({exc}). "
-            "Check internet connectivity or place `india_states.geojson` in `data/raw/`."
-        )
+        st.warning(f"Unable to render India GeoJSON boundaries: {exc}")
