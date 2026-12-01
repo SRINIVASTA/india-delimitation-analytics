@@ -208,3 +208,8 @@ st.divider()
 
 # Linked Component 3: Dynamic Executive Summary & Methodology Expander
 render_executive_summary(df_full, womens_pct, lh_bill, lh_pure)
+# =============================================================================
+# --- ABSOLUTE LAST LINE OF STREAMLIT_APP.PY ---
+# =============================================================================
+render_enterprise_chrome()
+
